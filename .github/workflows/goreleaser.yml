@@ -30,7 +30,7 @@ jobs:
         working-directory: web/frpc
       - name: Make All
         run: |
-          make all
+          ./package.sh
       - uses: goreleaser/goreleaser-action@v6
         with:
           distribution: goreleaser
