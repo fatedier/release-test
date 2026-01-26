@@ -23,14 +23,10 @@ jobs:
       with:
         node-version: '22'
     - name: Build web assets (frps)
-      run: |
-        npm install
-        npm run build
+      run: make install build
       working-directory: web/frps
     - name: Build web assets (frpc)
-      run: |
-        npm install
-        npm run build
+      run: make install build
       working-directory: web/frpc
     - name: golangci-lint
       uses: golangci/golangci-lint-action@v8

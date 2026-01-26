@@ -1,4 +1,4 @@
-name: release
+name: goreleaser
 
 on:
   push:
@@ -12,9 +12,11 @@ jobs:
   goreleaser:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -22,11 +24,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install web dependencies (frps)
-        run: npm install
+      - name: Build web assets (frps)
+        run: make install build
         working-directory: web/frps
-      - name: Install web dependencies (frpc)
-        run: npm install
+      - name: Build web assets (frpc)
+        run: make install build
         working-directory: web/frpc
       - name: Make All
         run: |
