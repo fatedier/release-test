@@ -31,10 +31,10 @@ jobs:
       - name: Make All
         run: |
           ./package.sh
-      - uses: goreleaser/goreleaser-action@v6
+      - name: Run GoReleaser
+        uses: goreleaser/goreleaser-action@v6
         with:
-          distribution: goreleaser
-          version: 2.9.0
-          args: release --clean
+          version: latest
+          args: release --clean --release-notes=./Release.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
